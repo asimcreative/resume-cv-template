@@ -125,3 +125,181 @@ export function sectionLabel(data, key) {
   const custom = data?.meta?.labels?.[key];
   return typeof custom === 'string' && custom.trim() !== '' ? custom : DEFAULT_LABELS[key];
 }
+
+// ---------------------------------------------------------------------------
+// HTML builders. Every value from resume.json passes through escapeHtml or
+// safeHref, so the JSON can never inject markup or javascript: links.
+// ---------------------------------------------------------------------------
+
+const e = escapeHtml;
+const join = (parts, separator = '') => parts.filter(Boolean).join(separator);
+
+function link(href, text, className = '') {
+  const safe = safeHref(href);
+  const cls = className ? ` class="${className}"` : '';
+  return safe ? `<a${cls} href="${e(safe)}">${e(text)}</a>` : `<span${cls}>${e(text)}</span>`;
+}
+
+function time(value, locale) {
+  const text = formatDate(value, locale);
+  if (!text) return '';
+  return /^\d{4}(-\d{2}){0,2}$/.test(value) ? `<time datetime="${e(value)}">${e(text)}</time>` : e(text);
+}
+
+function dateRangeHtml(start, end, options) {
+  const { locale, presentLabel } = options;
+  const from = time(start, locale);
+  const to = time(end, locale);
+  if (!from && !to) return '';
+  if (!from) return to;
+  if (!to) return `${from} – ${e(presentLabel)}`;
+  if (formatDate(start, locale) === formatDate(end, locale)) return from;
+  return `${from} – ${to}`;
+}
+
+function list(items, className = 'entry__list') {
+  const clean = (items || []).filter((item) => typeof item === 'string' && item.trim() !== '');
+  return clean.length ? `<ul class="${className}">${clean.map((item) => `<li>${e(item)}</li>`).join('')}</ul>` : '';
+}
+
+/** One dated entry (job, project, school, award, volunteer role). */
+function entry({ title, org, orgUrl, dates, place, summary, highlights, extra = '' }) {
+  const heading = join([
+    `<span class="entry__title">${e(title)}</span>`,
+    org ? `<span class="entry__sep">, </span>${link(orgUrl, org, 'entry__org')}` : '',
+  ]);
+  const meta = join([
+    dates ? `<span class="entry__date">${dates}</span>` : '',
+    place ? `<span class="entry__place">${e(place)}</span>` : '',
+  ], '<span class="entry__dot"> · </span>');
+  return `<article class="entry"><div class="entry__head"><h3 class="entry__heading">${heading}</h3>${
+    meta ? `<p class="entry__meta">${meta}</p>` : ''}</div>${
+    summary ? `<p class="entry__summary">${e(summary)}</p>` : ''}${list(highlights)}${extra}</article>`;
+}
+
+function keywordLine(label, keywords) {
+  const clean = (keywords || []).filter(Boolean);
+  return clean.length ? `<p class="entry__keywords"><span class="entry__label">${e(label)}:</span> ${e(clean.join(', '))}</p>` : '';
+}
+
+function termList(items, nameKey, valueFn, className) {
+  return `<dl class="${className}">${items.map((item) => {
+    const value = valueFn(item);
+    return `<div class="${className}__row"><dt>${e(item[nameKey])}</dt>${value ? `<dd>${e(value)}</dd>` : ''}</div>`;
+  }).join('')}</dl>`;
+}
+
+export const SECTION_RENDERERS = {
+  summary: (data) => `<p class="summary">${e(data.basics.summary)}</p>`,
+
+  work: (data, options) => data.work.map((job) => entry({
+    title: job.position,
+    org: job.name,
+    orgUrl: job.url,
+    dates: dateRangeHtml(job.startDate, job.endDate, options),
+    place: job.location,
+    summary: job.summary,
+    highlights: job.highlights,
+  })).join(''),
+
+  projects: (data, options) => data.projects.map((project) => entry({
+    title: project.name,
+    dates: dateRangeHtml(project.startDate, project.endDate, options),
+    place: project.url ? displayUrl(project.url) : '',
+    summary: project.description,
+    highlights: project.highlights,
+    extra: keywordLine('Tech', project.keywords),
+  })).join(''),
+
+  education: (data, options) => data.education.map((school) => entry({
+    title: join([school.studyType, school.area], ' ') || school.institution,
+    org: school.studyType || school.area ? school.institution : '',
+    orgUrl: school.url,
+    dates: dateRangeHtml(school.startDate, school.endDate, options),
+    place: school.location,
+    summary: school.score ? `Grade: ${school.score}` : '',
+    extra: keywordLine('Courses', school.courses),
+  })).join(''),
+
+  skills: (data) => termList(data.skills, 'name',
+    (skill) => join([skill.level, (skill.keywords || []).join(', ')], ': '), 'terms'),
+
+  certificates: (data, options) => `<ul class="items">${data.certificates.map((cert) => `<li>${join([
+    link(cert.url, cert.name, 'items__name'),
+    cert.issuer ? e(cert.issuer) : '',
+    time(cert.date, options.locale),
+  ], ', ')}</li>`).join('')}</ul>`,
+
+  awards: (data, options) => data.awards.map((award) => entry({
+    title: award.title,
+    org: award.awarder,
+    dates: time(award.date, options.locale),
+    summary: award.summary,
+  })).join(''),
+
+  volunteer: (data, options) => data.volunteer.map((role) => entry({
+    title: role.position || role.organization,
+    org: role.position ? role.organization : '',
+    orgUrl: role.url,
+    dates: dateRangeHtml(role.startDate, role.endDate, options),
+    summary: role.summary,
+    highlights: role.highlights,
+  })).join(''),
+
+  languages: (data) => termList(data.languages, 'language', (lang) => lang.fluency, 'terms terms--compact'),
+
+  interests: (data) => termList(data.interests, 'name', (item) => (item.keywords || []).join(', '), 'terms'),
+};
+
+/** One <section> with a heading id that is unique within the page. */
+export function renderSection(data, key, options = {}) {
+  const opts = { locale: 'en-GB', presentLabel: 'Present', ...options };
+  const id = `section-${key}`;
+  return `<section class="section section--${key}" aria-labelledby="${id}"><h2 class="section__title" id="${id}">${
+    e(sectionLabel(data, key))}</h2><div class="section__body">${SECTION_RENDERERS[key](data, opts)}</div></section>`;
+}
+
+/** Name, headline and contact details. */
+export function renderHeader(data) {
+  const basics = data.basics || {};
+  const loc = basics.location || {};
+  const place = join([loc.city, loc.region, loc.countryCode], ', ');
+  const contacts = [
+    basics.email ? link(`mailto:${basics.email}`, basics.email) : '',
+    basics.phone ? link(telHref(basics.phone), basics.phone) : '',
+    place ? e(place) : '',
+    basics.url ? link(basics.url, displayUrl(basics.url)) : '',
+    ...(basics.profiles || []).map((profile) => {
+      const text = profile.url ? displayUrl(profile.url) : join([profile.network, profile.username], ': ');
+      return profile.url ? link(profile.url, text) : e(text);
+    }),
+  ].filter(Boolean);
+  return `<header class="resume__header"><h1 class="resume__name">${e(basics.name)}</h1>${
+    basics.label ? `<p class="resume__label">${e(basics.label)}</p>` : ''}${
+    contacts.length ? `<ul class="resume__contact" aria-label="Contact details">${contacts.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''
+  }</header>`;
+}
+
+/**
+ * Render the whole resume.
+ * options.sidebar: section keys to place in a secondary <aside> column (modern design).
+ * The main column always comes first in the DOM, so screen readers and ATS parsers
+ * read the resume top to bottom even when CSS places the sidebar on the left.
+ */
+export function renderResume(data, options = {}) {
+  const meta = data.meta || {};
+  const opts = {
+    locale: meta.locale || 'en-GB',
+    presentLabel: meta.presentLabel || 'Present',
+    sidebar: [],
+    ...options,
+  };
+  const sections = orderSections(data);
+  const side = sections.filter((key) => opts.sidebar.includes(key));
+  const main = sections.filter((key) => !opts.sidebar.includes(key));
+  const render = (keys) => keys.map((key) => renderSection(data, key, opts)).join('');
+
+  if (!side.length) return `${renderHeader(data)}<div class="resume__body">${render(main)}</div>`;
+  return `${renderHeader(data)}<div class="resume__body resume__body--split"><div class="resume__main">${
+    render(main)}</div><aside class="resume__side" aria-label="Skills and details">${render(side)}</aside></div>`;
+}
