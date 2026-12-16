@@ -52,27 +52,30 @@
   --gap-entry: 1.8mm;
 }
 
-:root[data-theme="dark"] {
-  --ui-bg: #0f1116;
-  --ui-surface: #181b23;
-  --ui-text: #e8eaf0;
-  --ui-muted: #a6acba;
-  --ui-border: #2c313d;
-  --ui-accent: #a3afff;
-  --ui-accent-text: #10131c;
-  --ui-focus: #a3afff;
-  --ui-warn-bg: #2d2511;
-  --ui-warn-border: #c99a2e;
-  --ui-error-bg: #33171a;
-  --ui-error-border: #ef6b6b;
+/* Dark theme is screen-only, so printing always uses the light tokens. */
+@media screen {
+  :root[data-theme="dark"] {
+    --ui-bg: #0f1116;
+    --ui-surface: #181b23;
+    --ui-text: #e8eaf0;
+    --ui-muted: #a6acba;
+    --ui-border: #2c313d;
+    --ui-accent: #a3afff;
+    --ui-accent-text: #10131c;
+    --ui-focus: #a3afff;
+    --ui-warn-bg: #2d2511;
+    --ui-warn-border: #c99a2e;
+    --ui-error-bg: #33171a;
+    --ui-error-border: #ef6b6b;
 
-  --paper-bg: #1b1e26;
-  --ink: #ebedf2;
-  --muted: #b3b8c4;
-  --rule: #3a404d;
-  --accent: #9fb3ff;
+    --paper-bg: #1b1e26;
+    --ink: #ebedf2;
+    --muted: #b3b8c4;
+    --rule: #3a404d;
+    --accent: #9fb3ff;
 
-  color-scheme: dark;
+    color-scheme: dark;
+  }
 }
 
 *,

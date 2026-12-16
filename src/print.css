@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Print styles: A4 and US Letter.
+   app.js writes the matching @page rule (size + margins) for the chosen paper.
+   The default below is A4, used when JavaScript has not run yet.
+   Printing always uses the light colours: dark-theme tokens are wrapped in
+   @media screen, so they never reach paper.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111;
+  }
+
+  body {
+    min-height: 0;
+  }
+
+  .toolbar,
+  .help,
+  .site-footer,
+  .notice,
+  .skip-link,
+  .page-break,
+  .sheet--measure,
+  noscript {
+    display: none !important;
+  }
+
+  .stage {
+    padding: 0;
+  }
+
+  /* The @page margins replace the on-screen padding, so every printed page
+     gets the same margins, not only the first one. */
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: var(--resume-size);
+  }
+
+  .resume a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Keep each job/school together and headings with their content. */
+  .entry,
+  .terms__row,
+  .items li {
+    break-inside: avoid;
+  }
+
+  .section__title,
+  .entry__head {
+    break-after: avoid;
+  }
+
+  .resume__header {
+    break-inside: avoid;
+  }
+
+  /* Print coloured rules and sidebar fills without needing the
+     "Background graphics" option. */
+  .resume,
+  .resume * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
