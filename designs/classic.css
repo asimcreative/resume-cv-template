@@ -1,0 +1,111 @@
+/* Classic: single column, serif type, centred header, ruled section titles.
+   Change the look with the custom properties below. */
+
+.sheet--classic {
+  --accent: #1d3557;
+  --font-body: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Times New Roman", serif;
+  --font-head: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  font-family: var(--font-body);
+}
+
+@media screen {
+  :root[data-theme="dark"] .sheet--classic {
+    --accent: #a9c4ee;
+  }
+}
+
+.sheet--classic .resume__header {
+  padding-bottom: 3mm;
+  border-bottom: 1.5pt solid var(--accent);
+  text-align: center;
+}
+
+.sheet--classic .resume__name {
+  color: var(--accent);
+  font: 600 2.3em/1.1 var(--font-head);
+  letter-spacing: 0.04em;
+}
+
+.sheet--classic .resume__label {
+  margin-top: 1mm;
+  color: var(--muted);
+  font-size: 1.12em;
+  font-style: italic;
+}
+
+.sheet--classic .resume__contact {
+  justify-content: center;
+  gap: 0.2em 0;
+  margin-top: 2mm;
+  font-size: 0.92em;
+}
+
+.sheet--classic .resume__contact li + li::before {
+  content: "|";
+  margin: 0 0.6em;
+  color: var(--rule);
+}
+
+.sheet--classic .resume__body {
+  margin-top: var(--gap-section);
+}
+
+.sheet--classic .section__title {
+  margin-bottom: 1.6mm;
+  padding-bottom: 0.6mm;
+  border-bottom: 0.75pt solid var(--rule);
+  color: var(--accent);
+  font: 700 0.95em/1.3 var(--font-head);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sheet--classic .entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1em;
+}
+
+.sheet--classic .entry__heading {
+  font-size: 1em;
+}
+
+.sheet--classic .entry__title {
+  font-weight: 700;
+}
+
+.sheet--classic .entry__org {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.sheet--classic .entry__meta {
+  color: var(--muted);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.sheet--classic .entry__summary {
+  font-style: italic;
+}
+
+.sheet--classic .entry__list li::marker {
+  color: var(--accent);
+}
+
+.sheet--classic .summary {
+  text-align: justify;
+  hyphens: auto;
+}
+
+@container sheet (max-width: 560px) {
+  .sheet--classic .entry__meta {
+    white-space: normal;
+  }
+
+  .sheet--classic .summary {
+    text-align: left;
+  }
+}
