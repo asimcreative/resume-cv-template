@@ -71,14 +71,30 @@ function clearMarkers() {
   for (const marker of sheet.querySelectorAll('.page-break')) marker.remove();
 }
 
+// Measure on a hidden copy that always has the real paper width, so the
+// result is right even when the visible sheet reflows on a small screen.
+let probe = null;
+function measureHeight(content) {
+  if (!probe) {
+    probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.setAttribute('inert', '');
+    document.body.append(probe);
+  }
+  probe.className = `${sheet.className} sheet--measure`;
+  probe.innerHTML = content.outerHTML;
+  for (const element of probe.querySelectorAll('[id]')) element.removeAttribute('id');
+  for (const element of probe.querySelectorAll('[aria-labelledby]')) element.removeAttribute('aria-labelledby');
+  return probe.firstElementChild.getBoundingClientRect().height;
+}
+
 function measure() {
   if (!sheet.dataset.ready) return;
   clearMarkers();
   const content = sheet.querySelector('.resume');
   if (!content) return;
-  const report = fitReport(content.getBoundingClientRect().height, paper);
-  const styles = getComputedStyle(sheet);
-  const top = parseFloat(styles.paddingTop) || mmToPx(12);
+  const report = fitReport(measureHeight(content), paper);
+  const top = parseFloat(getComputedStyle(sheet).paddingTop) || mmToPx(12);
 
   for (let page = 1; page < report.pages; page += 1) {
     const marker = document.createElement('div');
