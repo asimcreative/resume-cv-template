@@ -1,0 +1,35 @@
+{
+  "name": "resume-cv-template",
+  "version": "1.0.0",
+  "description": "Printable, ATS-friendly resume and CV templates in plain HTML and CSS. Three designs (classic, modern two-column, minimal) filled from one resume.json, with A4 and US Letter print styles and one-page fit checks. No frameworks, no CDN.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "validate": "html-validate \"index.html\" \"designs/*.html\"",
+    "test": "npm run validate && node --test"
+  },
+  "keywords": [
+    "resume",
+    "cv",
+    "resume-template",
+    "cv-template",
+    "ats-friendly",
+    "json-resume",
+    "print-css",
+    "html-template"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/resume-cv-template/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/resume-cv-template.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "html-validate": "^11.29.0"
+  }
+}
