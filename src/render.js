@@ -183,9 +183,10 @@ function keywordLine(label, keywords) {
 }
 
 function termList(items, nameKey, valueFn, className) {
+  const base = className.split(' ')[0];
   return `<dl class="${className}">${items.map((item) => {
     const value = valueFn(item);
-    return `<div class="${className}__row"><dt>${e(item[nameKey])}</dt>${value ? `<dd>${e(value)}</dd>` : ''}</div>`;
+    return `<div class="${base}__row"><dt>${e(item[nameKey])}</dt>${value ? `<dd>${e(value)}</dd>` : ''}</div>`;
   }).join('')}</dl>`;
 }
 

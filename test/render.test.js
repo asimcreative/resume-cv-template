@@ -122,6 +122,11 @@ test('renderSection prints skills as readable comma lists', () => {
   assert.match(html, /aria-labelledby="section-skills"/);
 });
 
+test('compact term lists keep a plain row class', () => {
+  const html = renderSection(sample, 'languages');
+  assert.match(html, /<dl class="terms terms--compact"><div class="terms__row"><dt>English<\/dt><dd>Professional<\/dd><\/div>/);
+});
+
 test('education without degree falls back to the institution as the title', () => {
   const html = renderSection({ education: [{ institution: 'City College', startDate: '2010', endDate: '2012' }] }, 'education');
   assert.match(html, /<span class="entry__title">City College<\/span>/);

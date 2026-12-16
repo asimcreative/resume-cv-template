@@ -35,15 +35,9 @@
 
 .sheet--classic .resume__contact {
   justify-content: center;
-  gap: 0.2em 0;
+  gap: 0.15em 1.3em;
   margin-top: 2mm;
   font-size: 0.92em;
-}
-
-.sheet--classic .resume__contact li + li::before {
-  content: "|";
-  margin: 0 0.6em;
-  color: var(--rule);
 }
 
 .sheet--classic .resume__body {
