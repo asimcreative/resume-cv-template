@@ -114,8 +114,9 @@ function measure() {
 
 // -------------------------------------------------------------------- render
 
+// ?data= accepts only a relative path to a .json file on the same site.
 async function load() {
-  const url = params.get('data') && /^[\w./-]+\.json$/.test(params.get('data'))
+  const url = params.get('data') && /^(?!\/)[\w.-]+(?:\/[\w.-]+)*\.json$/.test(params.get('data'))
     ? params.get('data')
     : body.dataset.resume || '../resume.json';
 
