@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "lang": "en",
+    "locale": "en-GB",
+    "paper": "A4",
+    "presentLabel": "Present",
+    "sections": ["summary", "work", "projects", "education", "skills", "certificates", "languages"]
+  },
+  "basics": {
+    "name": "Sana Rahman",
+    "label": "Senior Frontend Engineer",
+    "email": "sana.rahman@example.com",
+    "phone": "+1 555 0100",
+    "url": "https://www.example.com",
+    "summary": "Frontend engineer with 8 years of experience building fast, accessible web apps for e-commerce and fintech teams. I turn design systems into reliable components, cut page weight, and mentor developers on testing and performance.",
+    "location": {
+      "city": "Lahore",
+      "region": "Punjab",
+      "countryCode": "PK"
+    },
+    "profiles": [
+      { "network": "GitHub", "username": "sana-rahman-demo", "url": "https://github.example.com/sana-rahman-demo" },
+      { "network": "LinkedIn", "username": "sana-rahman-demo", "url": "https://linkedin.example.com/in/sana-rahman-demo" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Northwind Commerce",
+      "position": "Senior Frontend Engineer",
+      "location": "Remote",
+      "url": "https://northwind.example.com",
+      "startDate": "2022-03",
+      "summary": "Lead engineer for the storefront and checkout team (6 developers).",
+      "highlights": [
+        "Rebuilt the checkout as server-rendered pages with small islands of JavaScript, lifting conversion by 9% and cutting JS shipped by 62%.",
+        "Created a token-based design system with 40 accessible components now used by four product teams.",
+        "Introduced visual regression and end-to-end tests that reduced production UI bugs by roughly half."
+      ]
+    },
+    {
+      "name": "Bluepeak Fintech",
+      "position": "Frontend Developer",
+      "location": "Karachi",
+      "startDate": "2019-01",
+      "endDate": "2022-02",
+      "highlights": [
+        "Built the customer dashboard for a payments product serving 120,000 monthly users.",
+        "Moved charts and tables to virtualised rendering, bringing interaction latency under 100 ms on low-end phones.",
+        "Ran internal workshops on WCAG 2.2 and keyboard navigation."
+      ]
+    },
+    {
+      "name": "Kitebird Studio",
+      "position": "Web Developer",
+      "location": "Lahore",
+      "startDate": "2017-06",
+      "endDate": "2018-12",
+      "highlights": [
+        "Delivered 25+ marketing sites and storefronts for small businesses, from wireframe to launch.",
+        "Set up a shared starter kit that halved project setup time."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Open Invoice Kit",
+      "description": "Open-source printable invoice templates with exact money maths.",
+      "url": "https://projects.example.com/invoice-kit",
+      "keywords": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "name": "Urdu Date Helpers",
+      "description": "Small library for Urdu month names and Pakistani number grouping.",
+      "keywords": ["TypeScript", "Intl"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of the Punjab",
+      "area": "Computer Science",
+      "studyType": "BSc",
+      "location": "Lahore",
+      "startDate": "2013",
+      "endDate": "2017",
+      "score": "3.6 / 4.0"
+    }
+  ],
+  "skills": [
+    { "name": "Languages", "keywords": ["JavaScript", "TypeScript", "HTML", "CSS", "SQL"] },
+    { "name": "Frameworks", "keywords": ["React", "Vue", "Node.js", "Astro"] },
+    { "name": "Practices", "keywords": ["Accessibility (WCAG 2.2)", "Web performance", "Design systems", "Testing"] },
+    { "name": "Tools", "keywords": ["Git", "Vite", "Playwright", "Figma"] }
+  ],
+  "certificates": [
+    { "name": "Web Accessibility Specialist", "issuer": "Example Accessibility Board", "date": "2023-05" }
+  ],
+  "languages": [
+    { "language": "English", "fluency": "Professional" },
+    { "language": "Urdu", "fluency": "Native" },
+    { "language": "Punjabi", "fluency": "Conversational" }
+  ],
+  "awards": [],
+  "volunteer": [],
+  "interests": []
+}
