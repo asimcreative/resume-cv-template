@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume CV Template: printable, ATS-friendly HTML resumes</title>
+  <meta name="description" content="Three free, printable and ATS-friendly resume templates (classic, modern two-column, minimal) in plain HTML and CSS. Fill them from one resume.json and save as PDF on A4 or US Letter.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#3646c8">
+  <link rel="canonical" href="https://asimcreative.github.io/resume-cv-template/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resume CV Template">
+  <meta property="og:title" content="Resume CV Template: printable, ATS-friendly HTML resumes">
+  <meta property="og:description" content="Classic, modern two-column and minimal resume designs filled from one resume.json. Print or save as PDF on A4 or US Letter.">
+  <meta property="og:url" content="https://asimcreative.github.io/resume-cv-template/">
+  <meta property="og:image" content="https://asimcreative.github.io/resume-cv-template/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three resume layouts side by side: classic, modern two-column and minimal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resume CV Template: printable, ATS-friendly HTML resumes">
+  <meta name="twitter:description" content="Three resume designs filled from one resume.json. Print or save as PDF on A4 or US Letter.">
+  <meta name="twitter:image" content="https://asimcreative.github.io/resume-cv-template/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="src/theme-init.js"></script>
+  <link rel="stylesheet" href="src/base.css">
+  <link rel="stylesheet" href="src/site.css">
+  <script type="module" src="src/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="toolbar">
+    <div class="toolbar__inner">
+      <a class="brand" href="index.html" aria-current="page">
+        <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="4" width="44" height="56" rx="6" fill="currentColor"/><rect x="18" y="34" width="28" height="3" rx="1.5" fill="#fff"/><rect x="18" y="42" width="20" height="3" rx="1.5" fill="#fff"/><circle cx="24" cy="20" r="6" fill="#fff"/></svg>
+        <span>Resume templates</span>
+      </a>
+      <nav class="design-nav" aria-label="Designs">
+        <ul>
+          <li><a href="designs/classic.html">Classic</a></li>
+          <li><a href="designs/modern.html">Modern</a></li>
+          <li><a href="designs/minimal.html">Minimal</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <a class="btn btn--outline" href="https://github.com/asimcreative/resume-cv-template">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.3 7.3 3.6 12l4.7 4.7-1.4 1.4L.8 12l6.1-6.1Zm7.4 0 1.4-1.4 6.1 6.1-6.1 6.1-1.4-1.4 4.7-4.7Z"/></svg>
+          <span>Source code</span>
+        </a>
+        <button class="btn btn--outline" type="button" data-theme-toggle aria-pressed="false">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a.6.6 0 0 0-.8-.7A9.7 9.7 0 1 0 21.4 15.4a.6.6 0 0 0-.7-.8Z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <span>Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Free and open source, MIT licensed</p>
+      <h1 id="hero-title">Printable, ATS-friendly resume templates in plain HTML</h1>
+      <p class="lead">Three designs, one <code>resume.json</code>. Edit your details once, pick a layout, then print or save as PDF on A4 or US Letter. No frameworks, no build step, no tracking.</p>
+      <p class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="designs/classic.html">Open the classic design</a>
+        <a class="btn btn--outline btn--lg" href="#how-to">How to use it</a>
+      </p>
+    </section>
+
+    <section class="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Choose a design</h2>
+      <ul class="cards">
+        <li class="card">
+          <a class="card__link" href="designs/classic.html">
+            <span class="thumb thumb--classic" aria-hidden="true">
+              <svg viewBox="0 0 210 297" focusable="false">
+                <rect width="210" height="297" class="t-paper"/>
+                <rect x="65" y="20" width="80" height="9" rx="2" class="t-accent"/>
+                <rect x="80" y="34" width="50" height="4" rx="2" class="t-muted"/>
+                <rect x="45" y="43" width="120" height="3" rx="1.5" class="t-line"/>
+                <rect x="20" y="53" width="170" height="1.5" class="t-accent"/>
+                <g class="t-line">
+                  <rect x="20" y="64" width="30" height="3.5" rx="1" class="t-accent"/>
+                  <rect x="20" y="72" width="170" height="2.5" rx="1"/><rect x="20" y="78" width="150" height="2.5" rx="1"/>
+                  <rect x="20" y="92" width="38" height="3.5" rx="1" class="t-accent"/>
+                  <rect x="20" y="100" width="90" height="3" rx="1" class="t-muted"/><rect x="155" y="100" width="35" height="3" rx="1"/>
+                  <rect x="26" y="107" width="160" height="2.5" rx="1"/><rect x="26" y="113" width="140" height="2.5" rx="1"/><rect x="26" y="119" width="150" height="2.5" rx="1"/>
+                  <rect x="20" y="129" width="80" height="3" rx="1" class="t-muted"/><rect x="155" y="129" width="35" height="3" rx="1"/>
+                  <rect x="26" y="136" width="155" height="2.5" rx="1"/><rect x="26" y="142" width="130" height="2.5" rx="1"/>
+                  <rect x="20" y="158" width="34" height="3.5" rx="1" class="t-accent"/>
+                  <rect x="20" y="166" width="100" height="3" rx="1" class="t-muted"/><rect x="20" y="172" width="150" height="2.5" rx="1"/>
+                  <rect x="20" y="188" width="30" height="3.5" rx="1" class="t-accent"/>
+                  <rect x="20" y="196" width="160" height="2.5" rx="1"/><rect x="20" y="202" width="130" height="2.5" rx="1"/><rect x="20" y="208" width="145" height="2.5" rx="1"/>
+                </g>
+              </svg>
+            </span>
+            <span class="card__body">
+              <span class="card__title">Classic</span>
+              <span class="card__text">Single column, serif type, centred header. Safe for any industry and every applicant tracking system.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a class="card__link" href="designs/modern.html">
+            <span class="thumb thumb--modern" aria-hidden="true">
+              <svg viewBox="0 0 210 297" focusable="false">
+                <rect width="210" height="297" class="t-paper"/>
+                <rect x="20" y="18" width="3" height="32" class="t-accent"/>
+                <rect x="29" y="20" width="80" height="10" rx="2" class="t-ink"/>
+                <rect x="29" y="34" width="55" height="4" rx="2" class="t-accent"/>
+                <rect x="29" y="43" width="140" height="3" rx="1.5" class="t-line"/>
+                <rect x="20" y="60" width="58" height="215" rx="3" class="t-side"/>
+                <g class="t-line">
+                  <rect x="26" y="68" width="28" height="3" rx="1" class="t-accent"/>
+                  <rect x="26" y="75" width="44" height="2.5" rx="1"/><rect x="26" y="80" width="36" height="2.5" rx="1"/>
+                  <rect x="26" y="94" width="22" height="3" rx="1" class="t-accent"/>
+                  <rect x="26" y="101" width="40" height="2.5" rx="1"/><rect x="26" y="106" width="46" height="2.5" rx="1"/><rect x="26" y="111" width="34" height="2.5" rx="1"/><rect x="26" y="116" width="42" height="2.5" rx="1"/>
+                  <rect x="26" y="130" width="30" height="3" rx="1" class="t-accent"/>
+                  <rect x="26" y="137" width="44" height="2.5" rx="1"/><rect x="26" y="142" width="30" height="2.5" rx="1"/>
+                  <rect x="86" y="62" width="30" height="3.5" rx="1" class="t-accent"/>
+                  <rect x="86" y="70" width="104" height="2.5" rx="1"/><rect x="86" y="75" width="96" height="2.5" rx="1"/>
+                  <rect x="86" y="88" width="40" height="3.5" rx="1" class="t-accent"/>
+                  <rect x="86" y="96" width="60" height="3" rx="1" class="t-ink"/><rect x="160" y="96" width="30" height="2.5" rx="1"/>
+                  <rect x="86" y="101" width="45" height="2.5" rx="1" class="t-accent"/>
+                  <rect x="91" y="108" width="96" height="2.5" rx="1"/><rect x="91" y="113" width="88" height="2.5" rx="1"/><rect x="91" y="118" width="92" height="2.5" rx="1"/>
+                  <rect x="86" y="128" width="54" height="3" rx="1" class="t-ink"/><rect x="160" y="128" width="30" height="2.5" rx="1"/>
+                  <rect x="86" y="133" width="40" height="2.5" rx="1" class="t-accent"/>
+                  <rect x="91" y="140" width="94" height="2.5" rx="1"/><rect x="91" y="145" width="80" height="2.5" rx="1"/>
+                  <rect x="86" y="160" width="32" height="3.5" rx="1" class="t-accent"/>
+                  <rect x="86" y="168" width="70" height="3" rx="1" class="t-ink"/><rect x="86" y="174" width="100" height="2.5" rx="1"/>
+                </g>
+              </svg>
+            </span>
+            <span class="card__body">
+              <span class="card__title">Modern two-column</span>
+              <span class="card__text">Skills sidebar with a tinted panel. The main column comes first in the HTML, so parsers still read it top to bottom.</span>
+            </span>
+          </a>
+        </li>
+        <li class="card">
+          <a class="card__link" href="designs/minimal.html">
+            <span class="thumb thumb--minimal" aria-hidden="true">
+              <svg viewBox="0 0 210 297" focusable="false">
+                <rect width="210" height="297" class="t-paper"/>
+                <rect x="20" y="20" width="70" height="9" rx="2" class="t-ink"/>
+                <rect x="20" y="33" width="45" height="3.5" rx="1.5" class="t-muted"/>
+                <rect x="20" y="44" width="170" height="1" class="t-ink"/>
+                <rect x="20" y="49" width="150" height="2.5" rx="1" class="t-line"/>
+                <g class="t-line">
+                  <rect x="20" y="66" width="24" height="2.5" rx="1" class="t-muted"/>
+                  <rect x="60" y="66" width="130" height="2.5" rx="1"/><rect x="60" y="71" width="120" height="2.5" rx="1"/>
+                  <rect x="20" y="86" width="30" height="2.5" rx="1" class="t-muted"/>
+                  <rect x="60" y="86" width="70" height="3" rx="1" class="t-ink"/><rect x="160" y="86" width="30" height="2.5" rx="1"/>
+                  <rect x="64" y="93" width="120" height="2.5" rx="1"/><rect x="64" y="98" width="110" height="2.5" rx="1"/><rect x="64" y="103" width="115" height="2.5" rx="1"/>
+                  <rect x="60" y="113" width="64" height="3" rx="1" class="t-ink"/><rect x="160" y="113" width="30" height="2.5" rx="1"/>
+                  <rect x="64" y="120" width="118" height="2.5" rx="1"/><rect x="64" y="125" width="96" height="2.5" rx="1"/>
+                  <rect x="20" y="142" width="26" height="2.5" rx="1" class="t-muted"/>
+                  <rect x="60" y="142" width="60" height="3" rx="1" class="t-ink"/><rect x="60" y="148" width="110" height="2.5" rx="1"/>
+                  <rect x="20" y="164" width="22" height="2.5" rx="1" class="t-muted"/>
+                  <rect x="60" y="164" width="30" height="2.5" rx="1" class="t-ink"/><rect x="100" y="164" width="80" height="2.5" rx="1"/>
+                  <rect x="60" y="170" width="30" height="2.5" rx="1" class="t-ink"/><rect x="100" y="170" width="60" height="2.5" rx="1"/>
+                </g>
+              </svg>
+            </span>
+            <span class="card__body">
+              <span class="card__title">Minimal</span>
+              <span class="card__text">Quiet monochrome type with section labels in a narrow left column. Lots of white space, still one page.</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">What you get</h2>
+      <ul class="feature-list">
+        <li><strong>ATS-friendly HTML.</strong> Real text, one <code>h1</code>, a heading per section, and a single reading order, even in the two-column layout.</li>
+        <li><strong>One data file.</strong> All three designs read the same <code>resume.json</code>, based on the open JSON Resume format.</li>
+        <li><strong>A4 and US Letter.</strong> Switch paper on the page. The matching <code>@page</code> size and margins are applied for printing.</li>
+        <li><strong>One-page fit check.</strong> A status line and a dashed &quot;page ends&quot; marker show if your resume spills onto a second page.</li>
+        <li><strong>Prints light, always.</strong> Dark mode is for the screen only. Paper gets black text on white.</li>
+        <li><strong>Easy to restyle.</strong> Colours, fonts, sizes and spacing are CSS custom properties.</li>
+      </ul>
+    </section>
+
+    <section class="how" id="how-to" aria-labelledby="how-title">
+      <h2 id="how-title">How to use it</h2>
+      <ol class="steps">
+        <li>
+          <h3>Edit <code>resume.json</code></h3>
+          <p>Replace the fictional sample with your details. Leave out any section you do not need, or hide it by removing it from <code>meta.sections</code>.</p>
+        </li>
+        <li>
+          <h3>Preview locally</h3>
+          <p>Run <code>npm start</code> and open <code>http://127.0.0.1:8080/</code>. Browsers do not let pages read JSON files from <code>file://</code>, so a local server is needed.</p>
+        </li>
+        <li>
+          <h3>Save as PDF</h3>
+          <p>Pick A4 or Letter, press <strong>Print / Save as PDF</strong>, choose <strong>Save as PDF</strong> as the destination, keep margins on <strong>Default</strong> and scale at <strong>100%</strong>, and turn headers and footers off.</p>
+        </li>
+      </ol>
+      <pre class="code" tabindex="0"><code>{
+  "basics": {
+    "name": "Your Name",
+    "label": "Job title",
+    "email": "you@example.com",
+    "summary": "Two or three lines about you."
+  },
+  "work": [
+    { "name": "Company", "position": "Role", "startDate": "2022-03",
+      "highlights": ["One result you are proud of"] }
+  ]
+}</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>MIT licensed. Sample resume data is fictional.</p>
+    <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a></p>
+  </footer>
+</body>
+</html>
