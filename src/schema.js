@@ -157,6 +157,16 @@ function checkMeta(errors, meta) {
   if (meta.paper !== undefined && !PAPER_SIZES.includes(meta.paper)) {
     errors.push(`meta.paper: expected one of ${PAPER_SIZES.join(', ')}`);
   }
+  if (meta.labels !== undefined) {
+    if (!isObject(meta.labels)) {
+      errors.push('meta.labels: expected an object of section name to heading text');
+    } else {
+      for (const [name, label] of Object.entries(meta.labels)) {
+        if (!SECTION_KEYS.includes(name)) errors.push(`meta.labels.${name}: unknown section "${name}"`);
+        else checkField(errors, `meta.labels.${name}`, 'string', label);
+      }
+    }
+  }
   if (meta.sections !== undefined) {
     if (!Array.isArray(meta.sections)) {
       errors.push('meta.sections: expected an array of section names');

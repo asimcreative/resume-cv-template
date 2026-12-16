@@ -75,8 +75,11 @@ test('meta options are checked', () => {
   const data = clone();
   data.meta.paper = 'A5';
   data.meta.sections = ['work', 'hobbies', 'work'];
+  data.meta.labels = { work: 'Work history', hobbies: 'Hobbies', skills: 42 };
   assert.deepEqual(validateResume(data).errors, [
     'meta.paper: expected one of A4, Letter',
+    'meta.labels.hobbies: unknown section "hobbies"',
+    'meta.labels.skills: expected a string',
     'meta.sections[1]: unknown section "hobbies"',
     'meta.sections[2]: "work" is listed twice',
   ]);
