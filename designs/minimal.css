@@ -1,0 +1,149 @@
+/* Minimal: monochrome, generous whitespace, section labels in a narrow
+   left column. One accent colour is used only for the name rule. */
+
+.sheet--minimal {
+  --accent: #111111;
+  --label-width: 31mm;
+  --font-body: "Avenir Next", Avenir, "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
+}
+
+@media screen {
+  :root[data-theme="dark"] .sheet--minimal {
+    --accent: #f2f2f2;
+  }
+}
+
+.sheet--minimal .resume__header {
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+  gap: 0 5mm;
+  align-items: end;
+}
+
+.sheet--minimal .resume__name {
+  grid-column: 1 / -1;
+  font-size: 2.1em;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.sheet--minimal .resume__label {
+  grid-column: 1 / -1;
+  margin-top: 0.6mm;
+  color: var(--muted);
+  font-size: 1.05em;
+}
+
+.sheet--minimal .resume__contact {
+  grid-column: 1 / -1;
+  gap: 0.1em 1.3em;
+  margin-top: 3mm;
+  padding-top: 2.2mm;
+  border-top: 0.75pt solid var(--accent);
+  font-size: 0.9em;
+}
+
+.sheet--minimal .resume__body {
+  margin-top: 6mm;
+}
+
+.sheet--minimal .section {
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+  gap: 0 5mm;
+}
+
+.sheet--minimal .section + .section {
+  margin-top: calc(var(--gap-section) * 1.15);
+}
+
+.sheet--minimal .section__title {
+  padding-top: 0.15em;
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sheet--minimal .entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1em;
+}
+
+.sheet--minimal .entry__heading {
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.sheet--minimal .entry__sep {
+  color: var(--muted);
+}
+
+.sheet--minimal .entry__org {
+  font-weight: 400;
+}
+
+.sheet--minimal .entry__meta {
+  color: var(--muted);
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet--minimal .resume .entry__list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.sheet--minimal .entry__list li {
+  position: relative;
+  padding-left: 1em;
+}
+
+.sheet--minimal .entry__list li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+.sheet--minimal .entry__summary,
+.sheet--minimal .entry__keywords {
+  color: var(--muted);
+}
+
+.sheet--minimal .entry__label {
+  font-weight: 500;
+}
+
+.sheet--minimal .terms dt {
+  font-weight: 500;
+  min-width: 6.5em;
+}
+
+.sheet--minimal .terms dt::after {
+  content: none;
+}
+
+.sheet--minimal .terms--compact dt {
+  min-width: 0;
+}
+
+.sheet--minimal .terms--compact dt::after {
+  content: ":";
+}
+
+@container sheet (max-width: 560px) {
+  .sheet--minimal .section {
+    display: block;
+  }
+
+  .sheet--minimal .section__title {
+    margin-bottom: 1.5mm;
+  }
+}
