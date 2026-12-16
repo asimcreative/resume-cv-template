@@ -576,6 +576,11 @@ code {
 }
 
 @media (max-width: 560px) {
+  /* The wrapped toolbar is tall on phones, so let it scroll away. */
+  .toolbar {
+    position: static;
+  }
+
   .toolbar__inner {
     padding: 10px 12px;
   }

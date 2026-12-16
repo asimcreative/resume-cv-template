@@ -12,15 +12,15 @@
     "email": "sana.rahman@example.com",
     "phone": "+1 555 0100",
     "url": "https://www.example.com",
-    "summary": "Frontend engineer with 8 years of experience building fast, accessible web apps for e-commerce and fintech teams. I turn design systems into reliable components, cut page weight, and mentor developers on testing and performance.",
+    "summary": "Frontend engineer with 8 years of experience building fast, accessible web apps for e-commerce and fintech. I turn design systems into reliable components and mentor teams on testing and performance.",
     "location": {
       "city": "Lahore",
       "region": "Punjab",
       "countryCode": "PK"
     },
     "profiles": [
-      { "network": "GitHub", "username": "sana-rahman-demo", "url": "https://github.example.com/sana-rahman-demo" },
-      { "network": "LinkedIn", "username": "sana-rahman-demo", "url": "https://linkedin.example.com/in/sana-rahman-demo" }
+      { "network": "GitHub", "username": "sanarahman", "url": "https://github.example.com/sanarahman" },
+      { "network": "LinkedIn", "username": "sanarahman", "url": "https://linkedin.example.com/in/sanarahman" }
     ]
   },
   "work": [
@@ -32,7 +32,7 @@
       "startDate": "2022-03",
       "summary": "Lead engineer for the storefront and checkout team (6 developers).",
       "highlights": [
-        "Rebuilt the checkout as server-rendered pages with small islands of JavaScript, lifting conversion by 9% and cutting JS shipped by 62%.",
+        "Rebuilt the checkout as server-rendered pages with small JavaScript islands: +9% conversion, 62% less JS.",
         "Created a token-based design system with 40 accessible components now used by four product teams.",
         "Introduced visual regression and end-to-end tests that reduced production UI bugs by roughly half."
       ]
@@ -45,7 +45,7 @@
       "endDate": "2022-02",
       "highlights": [
         "Built the customer dashboard for a payments product serving 120,000 monthly users.",
-        "Moved charts and tables to virtualised rendering, bringing interaction latency under 100 ms on low-end phones.",
+        "Virtualised large charts and tables for sub-100 ms interactions on low-end phones.",
         "Ran internal workshops on WCAG 2.2 and keyboard navigation."
       ]
     },
