@@ -1,13 +1,19 @@
-# Resume CV Template
+# Resume CV Template: free printable, ATS-friendly HTML resume templates
 
-Printable, **ATS-friendly resume and CV templates** in plain HTML and CSS. Three designs (classic, modern two-column and minimal) are filled from one `resume.json`, based on the open JSON Resume format. Pick a layout, choose A4 or US Letter, and save a clean PDF with real, selectable text.
+Resume CV Template is a free, open-source set of **printable, ATS-friendly resume and CV templates** in plain HTML and CSS for job seekers and developers, built by [Muhammad Asim Saleem](https://www.asimsaleem.dev), that fills three designs (classic, modern two-column and minimal) from one `resume.json` and saves a clean PDF with real, selectable text on A4 or US Letter.
 
 **Live demo:** <https://asimcreative.github.io/resume-cv-template/>
 
 [Classic](https://asimcreative.github.io/resume-cv-template/designs/classic.html) · [Modern two-column](https://asimcreative.github.io/resume-cv-template/designs/modern.html) · [Minimal](https://asimcreative.github.io/resume-cv-template/designs/minimal.html)
 
+**Get it:** `git clone https://github.com/asimcreative/resume-cv-template.git` then `npm start`.
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
 [![CI](https://github.com/asimcreative/resume-cv-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/resume-cv-template/actions/workflows/ci.yml)
+
+The data follows the open JSON Resume format. Pick a layout, choose A4 or US Letter, and print or save as PDF.
+
+![Modern two-column resume template in the browser with the paper size, compact size and print to PDF toolbar](docs/screenshot.png)
 
 ## Features
 
@@ -18,7 +24,7 @@ Printable, **ATS-friendly resume and CV templates** in plain HTML and CSS. Three
 - **Prints light, always.** Dark mode is for the screen only. Paper gets dark text on white.
 - **Safe rendering.** Every value from the JSON is escaped, and only `http`, `https`, `mailto` and `tel` links are rendered.
 - **Validation with clear messages.** Mistakes in `resume.json` are listed above the preview with their exact path.
-- **Accessible page chrome.** Skip link, labelled toolbar groups with `aria-pressed`, visible focus, reduced motion support, and a layout that works from 360 px wide.
+- **Accessible page chrome.** Skip link, labelled toolbar groups with `aria-pressed`, visible focus, reduced motion support, and a layout that works from 360 px wide up to full-width desktop screens.
 - **No frameworks, no CDN, no trackers, no build step.** Fonts are system font stacks.
 
 ## Quick start
@@ -153,6 +159,32 @@ No test makes a network request.
 ## Browser support
 
 Current versions of Chrome, Edge, Firefox and Safari (desktop and mobile). The layout uses CSS grid, container queries, `color-mix()` and custom properties. Printing to PDF is most predictable in Chrome and Edge.
+
+## FAQ
+
+### Are these resume templates ATS-friendly?
+
+Yes. Each design uses real text, one `h1` with your name, an `h2` per section and a single reading order. In the two-column design the main column comes first in the HTML, so parsers and screen readers read profile and experience first.
+
+### How do I save my resume as a PDF?
+
+Choose A4 or Letter in the toolbar, press **Print / Save as PDF**, pick **Save as PDF** as the destination, keep margins on **Default** and scale at **100%**, and turn headers and footers off. See [Save as PDF](#save-as-pdf) for browser notes.
+
+### Does it support A4 and US Letter paper?
+
+Yes. Switch paper in the toolbar. The preview changes size, the matching `@page` size and margins are applied, and a status line tells you whether the resume still fits on one page.
+
+### Why does it not work when I open the HTML file directly?
+
+Browsers block pages opened from `file://` from reading `resume.json`. Run `npm start`, or any static server, and open the page from there.
+
+### Can I add my own design?
+
+Yes. Copy one of the design pages and its stylesheet, rename the `sheet--<name>` class and add a link to the design nav in each page. Colours, fonts and spacing are CSS custom properties.
+
+### Is it free to use?
+
+Yes. It is open source under the MIT licence. The footer credit is not printed on the resume, and you can remove it from your copy.
 
 ## Contributing
 
