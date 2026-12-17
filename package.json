@@ -27,7 +27,7 @@
     "url": "https://github.com/asimcreative/resume-cv-template.git"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22.22.0 || >=24.8.0"
   },
   "devDependencies": {
     "html-validate": "^11.29.0"
