@@ -7,6 +7,7 @@ Printable, **ATS-friendly resume and CV templates** in plain HTML and CSS. Three
 [Classic](https://asimcreative.github.io/resume-cv-template/designs/classic.html) · [Modern two-column](https://asimcreative.github.io/resume-cv-template/designs/modern.html) · [Minimal](https://asimcreative.github.io/resume-cv-template/designs/minimal.html)
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
+[![CI](https://github.com/asimcreative/resume-cv-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/resume-cv-template/actions/workflows/ci.yml)
 
 ## Features
 
@@ -28,7 +29,7 @@ cd resume-cv-template
 npm start
 ```
 
-Open <http://127.0.0.1:8080/>. `npm start` runs a tiny static server (`scripts/serve.mjs`, Node 18+, no dependencies). Any static server works too, for example `python -m http.server 8080` or the VS Code Live Server extension.
+Open <http://127.0.0.1:8080/>. `npm start` runs a tiny static server (`scripts/serve.mjs`, no dependencies). Any static server works too, for example `python -m http.server 8080` or the VS Code Live Server extension.
 
 Opening the HTML files straight from disk (`file://`) will **not** work, because browsers block pages from reading `resume.json` that way. The page shows a short message if that happens.
 
