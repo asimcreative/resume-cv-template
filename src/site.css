@@ -1,9 +1,8 @@
 /* Gallery page (index.html). Builds on base.css tokens. */
 
 main {
-  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 clamp(16px, 3vw, 48px);
 }
 
 h1,
@@ -57,7 +56,9 @@ h3 {
 
 .gallery h2,
 .features h2,
-.how h2 {
+.how h2,
+.about h2,
+.faq h2 {
   margin: 0 0 20px;
   font-size: 1.6rem;
 }
@@ -174,13 +175,15 @@ h3 {
 }
 
 .features,
-.how {
+.how,
+.about,
+.faq {
   margin-top: 64px;
 }
 
 .feature-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -260,6 +263,24 @@ h3 {
   overflow-wrap: normal;
 }
 
+/* On wide screens the steps and the sample JSON sit side by side. */
+@media (min-width: 1280px) {
+  .how {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 0 24px;
+    align-items: start;
+  }
+
+  .how h2 {
+    grid-column: 1 / -1;
+  }
+
+  .how .code {
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 560px) {
   .hero {
     padding: 40px 0 28px;
@@ -276,4 +297,35 @@ h3 {
     transform: none;
     transition: none;
   }
+}
+
+/* About and FAQ */
+
+.about p {
+  max-width: none;
+  color: var(--ui-muted);
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.faq-item {
+  padding: 20px;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: var(--ui-surface);
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--ui-muted);
 }
