@@ -22,6 +22,82 @@
   <meta name="twitter:title" content="Resume CV Template: printable, ATS-friendly HTML resumes">
   <meta name="twitter:description" content="Three resume designs filled from one resume.json. Print or save as PDF on A4 or US Letter.">
   <meta name="twitter:image" content="https://asimcreative.github.io/resume-cv-template/assets/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Resume CV Template",
+  "alternateName": "Printable ATS-friendly HTML resume templates",
+  "url": "https://asimcreative.github.io/resume-cv-template/",
+  "description": "Free, open-source printable and ATS-friendly resume and CV templates in plain HTML and CSS: classic, modern two-column and minimal designs filled from one resume.json, with A4 and US Letter print styles and a one-page fit check.",
+  "image": "https://asimcreative.github.io/resume-cv-template/assets/og-image.png",
+  "codeRepository": "https://github.com/asimcreative/resume-cv-template",
+  "programmingLanguage": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev",
+    "sameAs": [
+      "https://github.com/asimcreative",
+      "https://www.linkedin.com/in/asimcreative"
+    ]
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these resume templates ATS-friendly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each design uses real text, one h1 with your name, an h2 per section and a single reading order. In the two-column design the main column comes first in the HTML, so parsers read profile and experience first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save my resume as a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose A4 or Letter, press Print / Save as PDF, pick Save as PDF as the destination, keep margins on Default and scale at 100%, and turn headers and footers off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it support A4 and US Letter paper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch paper in the toolbar. The preview changes size, the matching print size and margins are applied, and a status line tells you if the resume still fits on one page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it not work when I open the HTML file directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browsers block pages opened from file:// from reading resume.json. Run npm start, or any static server, and open the page from there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is open source under the MIT licence. The footer credit is not printed on the resume, and you can remove it from your copy."
+      }
+    }
+  ]
+}
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="src/theme-init.js"></script>
   <link rel="stylesheet" href="src/base.css">
@@ -213,6 +289,37 @@
       "highlights": ["One result you are proud of"] }
   ]
 }</code></pre>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this template</h2>
+      <p>Resume CV Template is a free, open-source set of printable, ATS-friendly resume and CV templates in plain HTML and CSS, built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. Three designs read the same <code>resume.json</code>, so you edit your details once, pick a layout and save a PDF with real, selectable text. The code is on <a href="https://github.com/asimcreative/resume-cv-template">GitHub</a>.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Are these resume templates ATS-friendly?</h3>
+          <p>Yes. Each design uses real text, one h1 with your name, an h2 per section and a single reading order. In the two-column design the main column comes first in the HTML, so parsers read profile and experience first.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I save my resume as a PDF?</h3>
+          <p>Choose A4 or Letter, press Print / Save as PDF, pick Save as PDF as the destination, keep margins on Default and scale at 100%, and turn headers and footers off.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does it support A4 and US Letter paper?</h3>
+          <p>Yes. Switch paper in the toolbar. The preview changes size, the matching print size and margins are applied, and a status line tells you if the resume still fits on one page.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does it not work when I open the HTML file directly?</h3>
+          <p>Browsers block pages opened from <code>file://</code> from reading <code>resume.json</code>. Run <code>npm start</code>, or any static server, and open the page from there.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is it free to use?</h3>
+          <p>Yes. It is open source under the MIT licence. The footer credit is not printed on the resume, and you can remove it from your copy.</p>
+        </div>
+      </div>
     </section>
   </main>
 
