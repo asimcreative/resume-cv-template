@@ -47,6 +47,8 @@ test('pageRule and fitMessage', () => {
   assert.equal(pageRule('Letter'), '@page { size: letter; margin: 12mm 14mm 12mm 14mm; }');
   assert.equal(pageRule('A4'), '@page { size: A4; margin: 12mm 14mm 12mm 14mm; }');
   assert.equal(fitMessage(fitReport(mmToPx(250), 'A4')), 'Fits on one A4 page with about 23 mm to spare.');
+  assert.equal(fitMessage(fitReport(printableHeightPx('A4'), 'A4')), 'Fits on one A4 page, with less than 1 mm to spare.');
+  assert.equal(fitMessage(fitReport(printableHeightPx('A4') - mmToPx(0.6), 'A4')), 'Fits on one A4 page, with less than 1 mm to spare.');
   assert.match(fitMessage(fitReport(mmToPx(300), 'Letter')), /^Runs to 2 US Letter pages: about \d+ mm over one page/);
   assert.equal(PAPER.Letter.width, 215.9);
 });

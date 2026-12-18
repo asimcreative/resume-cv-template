@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- One-page check: a resume that fills the page almost exactly now says "Fits on one A4 page, with less than 1 mm to spare." instead of "with about 0 mm to spare".
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
