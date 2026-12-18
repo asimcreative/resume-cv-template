@@ -57,6 +57,7 @@ export function pageRule(paper) {
 /** Short human message for the toolbar status line. */
 export function fitMessage(report) {
   const name = PAPER[report.paper].label;
+  if (report.fits && report.spareMm === 0) return `Fits on one ${name} page, with less than 1 mm to spare.`;
   if (report.fits) return `Fits on one ${name} page with about ${report.spareMm} mm to spare.`;
   return `Runs to ${report.pages} ${name} pages: about ${report.overflowMm} mm over one page. See the fit tips below.`;
 }
