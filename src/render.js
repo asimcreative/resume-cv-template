@@ -98,6 +98,29 @@ export function formatDateRange(start, end, { locale = 'en-GB', presentLabel = '
   return `${from} – ${to}`;
 }
 
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const LIST_FIELDS = ['highlights', 'keywords', 'courses'];
+
+/**
+ * A copy of the data without entries and lists of the wrong type, such as
+ * "keywords": "HTML, CSS". The validator reports them; leaving them out here
+ * keeps one mistake from stopping the rest of the resume from rendering.
+ */
+export function dropMalformed(data) {
+  const objects = (value) => (Array.isArray(value) ? value.filter(isObject) : []);
+  const clean = { ...data, basics: isObject(data.basics) ? { ...data.basics } : {} };
+  if ('profiles' in clean.basics) clean.basics.profiles = objects(clean.basics.profiles);
+  for (const key of DEFAULT_SECTIONS) {
+    if (key === 'summary' || !(key in clean)) continue;
+    clean[key] = objects(clean[key]).map((item) => {
+      const copy = { ...item };
+      for (const field of LIST_FIELDS) if (field in copy && !Array.isArray(copy[field])) delete copy[field];
+      return copy;
+    });
+  }
+  return clean;
+}
+
 /** True when a section has something worth printing. */
 export function hasContent(data, key) {
   if (!data || typeof data !== 'object') return false;
@@ -287,7 +310,8 @@ export function renderHeader(data) {
  * The main column always comes first in the DOM, so screen readers and ATS parsers
  * read the resume top to bottom even when CSS places the sidebar on the left.
  */
-export function renderResume(data, options = {}) {
+export function renderResume(source, options = {}) {
+  const data = dropMalformed(source);
   const meta = data.meta || {};
   const opts = {
     locale: meta.locale || 'en-GB',
