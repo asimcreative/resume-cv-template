@@ -108,6 +108,26 @@ test('user content cannot inject markup or unsafe links', () => {
   assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
 });
 
+test('a value of the wrong type is left out instead of stopping the whole resume', () => {
+  const data = clone();
+  data.meta.sections = undefined;
+  data.basics.profiles = 'https://github.example.com/me';
+  data.work[0].highlights = 'One long string';
+  data.work.push(null, 'Old job');
+  data.skills = [{ name: 'Tools', keywords: 'HTML, CSS' }, { name: 'Backend', keywords: ['PHP'] }];
+  data.education[0].courses = { first: 'Maths' };
+  data.interests = [{ name: 'Chess', keywords: 'openings' }];
+  data.projects = { name: 'Not a list' };
+  const html = renderResume(data);
+  assert.ok(html.includes(sample.work[0].name));
+  assert.ok(html.includes(sample.work[1].highlights[0]));
+  assert.match(html, /<dt>Tools<\/dt><\/div>/);
+  assert.match(html, /<dt>Backend<\/dt><dd>PHP<\/dd>/);
+  assert.ok(!html.includes('One long string'));
+  assert.ok(!html.includes('section-projects'));
+  assert.equal(data.work[0].highlights, 'One long string', 'the input is not changed');
+});
+
 test('renderHeader lists contact details as text and links', () => {
   const html = renderHeader(sample);
   assert.match(html, /<a href="mailto:sana\.rahman@example\.com">sana\.rahman@example\.com<\/a>/);
