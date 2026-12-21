@@ -1,6 +1,6 @@
 {
   "name": "resume-cv-template",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Printable, ATS-friendly resume and CV templates in plain HTML and CSS. Three designs (classic, modern two-column, minimal) filled from one resume.json, with A4 and US Letter print styles and one-page fit checks. No frameworks, no CDN.",
   "private": true,
   "type": "module",
