@@ -115,7 +115,8 @@ function dateKey(value, edge) {
 }
 
 function checkField(errors, path, type, value) {
-  if (value === undefined || value === null) return;
+  // Many JSON Resume exports write "" for a field that was left empty.
+  if (value === undefined || value === null || value === '') return;
   switch (type) {
     case 'string':
       if (typeof value !== 'string') errors.push(`${path}: expected a string`);
@@ -187,7 +188,7 @@ function checkBasics(errors, basics) {
     return;
   }
   checkObject(errors, 'basics', basics, BASICS_FIELDS, ['name']);
-  if (typeof basics.email === 'string' && !EMAIL_RE.test(basics.email)) {
+  if (typeof basics.email === 'string' && basics.email !== '' && !EMAIL_RE.test(basics.email)) {
     errors.push('basics.email: expected an email address');
   }
   if (basics.location !== undefined) {
