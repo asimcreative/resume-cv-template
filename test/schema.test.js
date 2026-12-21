@@ -31,6 +31,18 @@ test('a minimal resume with only basics.name is valid', () => {
   assert.equal(validateResume({ basics: { name: 'Test Person' } }).valid, true);
 });
 
+test('empty strings in optional fields count as not filled in', () => {
+  const data = {
+    basics: { name: 'A', label: '', email: '', url: '', profiles: [{ network: 'GitHub', username: 'a', url: '' }] },
+    work: [{ name: 'X', position: 'Y', url: '', startDate: '2022-03', endDate: '', summary: '' }],
+    certificates: [{ name: 'C', date: '', url: '' }],
+  };
+  assert.deepEqual(validateResume(data).errors, []);
+  // Required fields and wrong types are still reported.
+  assert.deepEqual(validateResume({ basics: { name: '' } }).errors, ['basics.name: is required']);
+  assert.equal(validateResume({ basics: { name: 'A' }, projects: [{ name: 'P', keywords: 'a, b' }] }).valid, false);
+});
+
 test('non-objects and a missing name are rejected', () => {
   assert.deepEqual(validateResume([]).errors, ['resume: expected a JSON object']);
   assert.deepEqual(validateResume({}).errors, ['basics: is required and must be an object']);

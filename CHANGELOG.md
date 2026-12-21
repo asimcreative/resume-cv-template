@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Validation: an empty string in an optional field, such as `"url": ""` or `"endDate": ""`, no longer lists a problem above the preview. Many JSON Resume exports write empty strings for fields that were left blank.
 - One-page check: a resume that fills the page almost exactly now says "Fits on one A4 page, with less than 1 mm to spare." instead of "with about 0 mm to spare".
 
 ## 1.0.0 - 2026-12-16

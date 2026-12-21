@@ -15,7 +15,7 @@ The validator in `src/schema.js` checks the file every time a design page loads.
 - A missing `endDate` means "ongoing" and prints as `Present` (or `meta.presentLabel`).
 - `endDate` must not be before `startDate`. Partial dates compare sensibly: `"2022"` ends on 31 December 2022.
 - Every text value is escaped before it is inserted into the page, and only `http`, `https`, `mailto` and `tel` links are rendered as links.
-- Fields marked **required** must be non-empty strings. Everything else is optional.
+- Fields marked **required** must be non-empty strings. Everything else is optional, and an empty string counts as not filled in.
 
 ## `meta` (optional, not part of JSON Resume)
 
